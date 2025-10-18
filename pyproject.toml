@@ -1,0 +1,40 @@
+# This file is placed in the Public Domain.
+
+
+[build-system]
+requires = ["setuptools>=43.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "tobbot"
+version = "1"
+authors = [
+    {name = "Bart Thate", email = "bthate@dds.nl" },
+]
+description = "bot in reverse bot !"
+readme = "README.rst"
+license = "Unlicense"
+dependencies = [
+    'tob',
+]
+classifiers=[
+    'Development Status :: 3 - Alpha',
+    'Operating System :: Unix',
+    'Programming Language :: Python :: 3',
+    'Topic :: Utilities'
+]
+
+
+[project.urls]
+"home" = "https://pypi.org/project/tobbot"
+"bugs" = "https://github.com/botlibX/tobbot/issues"
+"source" = "https://github.com/botlibX/tobbot"
+
+
+[tool.setuptools]
+packages=[
+    'tobbot',
+    'tobbot.modules',
+    'tobbot.network'
+]
