@@ -8,8 +8,11 @@ import json
 
 
 from tob.command import Commands, scanner
-from tob.package import NAME
 from tob.utility import md5sum
+from tob.workdir import getname
+
+
+NAME = getname(__file__)
 
 
 def cmd(event):

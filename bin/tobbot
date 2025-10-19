@@ -18,20 +18,18 @@ from tob.command import Commands, command, scanner, table
 from tob.methods import parse
 from tob.handler import Event
 from tob.objects import update
-from tob.package import NAME, Mods
-from tob.package import getmod, inits, md5sum, modules, setdirs, sums
+from tob.package import Mods, getmod, inits, md5sum, modules, sums
 from tob.utility import daemon, forever, privileges, level, spl
 from tob.workdir import Workdir, moddir, pidfile, pidname, setwd
 
 
-import tob.package
-import tobbot
+import tobbot.modules
 
 
 CHECKSUM = ""
-tob.package.NAME = "tobbot"
-tob.package.PATH = tobbot.__path__[0]
-
+NAME = "tobbot"
+MODPATH = tobbot.modules.__path__[0]
+print(MODPATH)
 
 class Config:
 
@@ -97,8 +95,7 @@ def boot(doparse=True):
     level(Config.level)
     setwd(NAME)
     Mods.dir("mods", "mods")
-    Mods.dir("modules")
-    setdirs("n" in Config.opts, "m" in Config.opts)
+    Mods.dir("modules", MODPATH)
     if "v" in Config.opts:
         banner()
     if "a" in Config.opts:

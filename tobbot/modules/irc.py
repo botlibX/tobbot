@@ -23,11 +23,11 @@ from tob.methods import edit, fmt
 from tob.objects import Object, keys
 from tob.threads import launch
 from tob.utility import LEVELS
-from tob.workdir import Workdir, getpath
+from tob.workdir import Workdir, d, getname, getpath
 
 
-IGNORE = ["PING", "PONG", "PRIVMSG"]
-NAME   = Workdir.name
+IGNORE = ["PING", "PONG", "PRIVMSG"] 
+NAME = getname(__file__)
 
 
 initlock = threading.RLock()
